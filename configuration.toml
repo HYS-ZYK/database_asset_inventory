@@ -1,0 +1,44 @@
+rule_version = "1.0.0"
+
+[database]
+backend = "sqlite"
+sqlite_path = "./fixtures/database_asset_fixture.sqlite3"
+host_name = "127.0.0.1"
+port_number = 5432
+database_name = "asset_fixture"
+schema_name = "public"
+user_name = ""
+password_environment_variable = "DATABASE_ASSET_PASSWORD"
+password_value = ""
+connect_timeout_seconds = 10
+
+[sampling]
+rows_per_table = 50
+statement_timeout_seconds = 5
+maximum_cell_characters = 256
+skip_tables_above_rows = 5000000
+
+[filters]
+included_schemas = []
+excluded_tables = [
+	"sqlite_sequence",
+	"schema_migrations",
+]
+excluded_columns = []
+
+[filters.domain_prefix_map]
+production_ = "production"
+finance_ = "finance"
+research_ = "research"
+office_ = "office"
+prod_ = "production"
+fin_ = "finance"
+rd_ = "research"
+oa_ = "office"
+
+[output]
+output_directory = "./reports"
+write_json_report = true
+write_markdown_report = true
+write_csv_summary = true
+redact_samples = true

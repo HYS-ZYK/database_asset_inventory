@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+.idea/
+*.iml
+reports/*.json
+reports/*.md
+reports/*.csv
+!reports/sample_inventory_report.json
+!reports/sample_inventory_report.md
+!reports/sample_inventory_summary.csv
+fixtures/*.sqlite3
